@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry Not Sorry</title>
+  <meta name="description" content="Decode corporate non-apologies into what they actually mean.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="strike">Sorry</span> Not Sorry</h1>
+      <p>Decode corporate non-apologies into what they actually mean</p>
+    </header>
+
+    <section class="input-section">
+      <textarea id="input" placeholder="Paste a corporate apology, PR statement, or company response..."></textarea>
+      <div class="controls">
+        <button class="decode-btn" id="decode-btn">Decode</button>
+        <button class="clear-btn" id="clear-btn">Clear</button>
+        <span class="examples-label">Try:</span>
+        <div id="examples"></div>
+      </div>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      <div class="icon">&#x1f50d;</div>
+      <p>Paste a statement above to see what it really means</p>
+    </div>
+
+    <div id="results" hidden>
+      <section class="score-section">
+        <div class="score-bar-wrap">
+          <div class="score-bar">
+            <div class="score-fill" id="score-fill"></div>
+          </div>
+          <div class="score-number"><span id="score-value">0</span></div>
+        </div>
+        <div class="score-meta">
+          <span id="score-label"></span>
+          <span id="match-count"></span>
+        </div>
+      </section>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-deflector)"></span> Deflector</div>
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-passive)"></span> Passive Shield</div>
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-minimizer)"></span> Minimizer</div>
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-future)"></span> Future Deflector</div>
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-nonapology)"></span> Non-Apology</div>
+        <div class="legend-item"><span class="legend-dot" style="background: var(--cat-vague)"></span> Vague Promise</div>
+      </div>
+
+      <div class="panels">
+        <div class="panel original-panel">
+          <div class="panel-header">What They Said</div>
+          <div class="panel-body" id="original-text"></div>
+        </div>
+        <div class="panel decoded-panel">
+          <div class="panel-header decoded-header">What They Meant</div>
+          <div class="panel-body" id="decoded-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <a href="https://github.com/Noontech-ops/sorry-not-sorry">sorry-not-sorry</a> &mdash; no backend, no AI, just pattern matching
+    </footer>
+  </div>
+
+  <script src="patterns.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
