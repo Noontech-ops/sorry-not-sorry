@@ -17,6 +17,10 @@ Paste a corporate statement, PR response, or company apology and see it translat
 
 No backend, no AI — just client-side pattern matching against the corporate phrasebook.
 
+## Live
+
+[Try it here](https://noontech-ops.github.io/sorry-not-sorry/)
+
 ## Run locally
 
 Open `index.html` in a browser. That's it.
